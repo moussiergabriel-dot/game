@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171915">
-<title>BELENOS — Sucellus Studio</title>
+<title>Sucellus Studio — Gabriel Moussier</title>
 <style>
 :root{
  --ink:#1d211c;--paper:#e9e6dc;--paper2:#f2f0e8;--muted:#77796e;
@@ -14,349 +14,244 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
 a{color:inherit}
 button{font:inherit}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(23,25,21,.97);color:#e9e6dc;border-bottom:1px solid rgba(233,230,220,.18)}
 .navwrap{max-width:1440px;margin:auto;padding:0 5vw;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{font-family:var(--serif);font-size:20px;letter-spacing:.11em;text-decoration:none;white-space:nowrap}
-.brand small{display:block;font:9px var(--sans);letter-spacing:.23em;color:#a6a99b;margin-top:-3px}
-nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);flex-wrap:wrap}
-nav button{background:none;border:0;color:#b9baaf;padding:27px 0 23px;cursor:pointer;font-size:11px;letter-spacing:.13em;text-transform:uppercase;border-bottom:2px solid transparent}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;white-space:nowrap}
+.brand-logo{background:transparent;padding:0;display:flex;align-items:center}
+.brand-logo img{height:36px;width:auto;display:block}
+.brand-txt{font-family:var(--serif);font-size:19px;color:#e9e6dc}
+.brand-txt small{display:block;font:12px var(--sans);color:#a6a99b;margin-top:-2px}
+nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9baaf;padding:25px 0 22px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
 nav button:hover,nav button[aria-selected="true"]{color:#fff;border-color:var(--gold)}
-main{min-height:70vh}
+.langue{display:flex;gap:4px}
+.langue button{background:none;border:1px solid transparent;color:#b9baaf;padding:6px 9px;cursor:pointer;font-size:13px}
+.langue button[aria-pressed="true"]{color:#fff;border-color:var(--gold)}
+main{flex:1;display:flex;flex-direction:column}
 .page{display:none;animation:appear .35s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
 .wrap{max-width:1320px;margin:auto;padding-left:6vw;padding-right:6vw}
-.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);font-weight:bold}
-.hero{background:var(--dark);color:var(--paper);min-height:670px;display:flex;align-items:center;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:55vw;height:55vw;max-width:760px;max-height:760px;border:1px solid rgba(199,169,106,.22);border-radius:50%;right:-12vw;top:4%;box-shadow:0 0 0 65px rgba(199,169,106,.025),0 0 0 130px rgba(199,169,106,.02)}
-.hero-inner{position:relative;z-index:1;padding-top:100px;padding-bottom:100px;width:100%}
-.hero .kicker{color:var(--gold)}
-.hero h1{font:clamp(76px,15vw,205px)/.82 var(--serif);letter-spacing:-.075em;margin:40px 0 28px;font-weight:400}
-.hero h1 span{display:block;font:11px var(--sans);letter-spacing:.35em;color:#aaa99b;margin:0 0 22px 9px}
-.hero-sub{font:italic clamp(21px,3vw,34px)/1.25 var(--serif);max-width:620px;color:#d4d0c3}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:74px;max-width:920px}
-.hero-note{max-width:450px;color:#aaa99b;font-size:13px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--gold);padding:13px 18px;color:var(--paper);font-size:10px;letter-spacing:.15em;text-transform:uppercase;transition:.2s}
+.hero{background:var(--dark);color:var(--paper);display:flex;align-items:center}
+.hero-inner{padding-top:80px;padding-bottom:80px;width:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:6vw;align-items:center}
+.hero h1{font:clamp(54px,9vw,120px)/.92 var(--serif);margin:0 0 22px;font-weight:400;letter-spacing:-.02em}
+.hero-sub{font:italic clamp(20px,2.6vw,30px)/1.3 var(--serif);max-width:600px;color:#d4d0c3}
+.hero-note{max-width:520px;color:#aaa99b;font-size:14px;margin-top:26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--gold);padding:13px 18px;color:var(--paper);font-size:13px;background:transparent;cursor:pointer;transition:.2s}
 .cta:hover{background:var(--gold);color:var(--dark)}
 .cta.light{color:var(--ink);border-color:var(--ink)}
 .cta.light:hover{background:var(--ink);color:var(--paper)}
-.intro{padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:1fr 1.15fr;gap:9vw}
-h2{font:clamp(42px,6vw,76px)/.98 var(--serif);font-weight:400;letter-spacing:-.045em;margin:15px 0 30px}
-h3{font:30px/1.1 var(--serif);font-weight:400;margin:0 0 16px}
-.lead{font:clamp(19px,2.2vw,26px)/1.45 var(--serif);max-width:700px}
+.logo-frame{background:transparent;padding:24px;border:0;display:flex;align-items:center;justify-content:center}
+.logo-frame img{max-width:100%;max-height:240px;width:auto;display:block}
+.intro{padding-top:100px;padding-bottom:100px;display:grid;grid-template-columns:1fr 1.15fr;gap:9vw}
+h2{font:clamp(38px,5.5vw,68px)/1 var(--serif);font-weight:400;margin:0 0 26px}
+h3{font:28px/1.15 var(--serif);font-weight:400;margin:0 0 14px}
+.lead{font:clamp(19px,2.2vw,25px)/1.45 var(--serif);max-width:700px;margin-top:0}
 .bodycopy{max-width:660px;color:#55584f}
-.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:42px}
-.meta{padding:21px 14px 21px 0;border-right:1px solid var(--line)}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.meta{padding:20px 14px 20px 0;border-right:1px solid var(--line)}
 .meta:last-child{border:0;padding-left:20px}
-.meta strong{display:block;font:26px var(--serif);font-weight:400}
-.meta span{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
-.section-dark{background:var(--dark);color:var(--paper);padding:110px 0}
-.section-dark .kicker{color:var(--gold)}
+.meta strong{display:block;font:21px var(--serif);font-weight:400}
+.meta span{font-size:13px;color:var(--muted)}
+.section-dark{background:var(--dark);color:var(--paper);padding:100px 0}
 .section-dark .bodycopy{color:#b7b7aa}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
 .editorial-list{border-top:1px solid rgba(233,230,220,.24)}
-.editorial-row{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid rgba(233,230,220,.24)}
-.editorial-row .num{font:22px var(--serif);color:var(--gold)}
-.editorial-row p{margin:4px 0 0;color:#b7b7aa;font-size:13px}
-.lore{padding:110px 0}
-.chapter{display:grid;grid-template-columns:160px 1fr;gap:5vw;padding:42px 0;border-top:1px solid var(--line)}
-.chapter-index{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--moss)}
-.chapter h3{font-size:36px}
-.chapter p{max-width:760px;color:#56594f}
-.pull{font:italic 24px/1.35 var(--serif);color:#65704e;max-width:700px;margin:26px 0}
-.character{background:#d9d7ca;padding:110px 0}
-.character-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9vw;align-items:center}
-.tv-mark{aspect-ratio:1/1;max-width:410px;border:1px solid rgba(29,33,28,.35);display:grid;place-items:center;position:relative;background:#c9c7b9}
-.tv-mark:before{content:"";position:absolute;inset:12%;border:1px solid rgba(29,33,28,.25);border-radius:46%}
-.tv-mark span{font:clamp(54px,9vw,110px) var(--serif);letter-spacing:-.08em;color:#596148}
-.tv-mark small{position:absolute;bottom:22px;left:25px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-.production{padding:110px 0}
-.production-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vw}
+.editorial-row{padding:22px 0;border-bottom:1px solid rgba(233,230,220,.24)}
+.editorial-row p{margin:4px 0 0;color:#b7b7aa;font-size:14px}
 .role-list{border-top:1px solid var(--line)}
 .role{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
 .role span:first-child{font-family:var(--serif);font-size:20px}
-.role span:last-child{font-size:11px;color:var(--muted);text-align:right}
-.timeline{background:#d8d6ca;padding:70px 0}
-.timeline-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
-.date{font:clamp(38px,6vw,70px) var(--serif);letter-spacing:-.04em}
-.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.platforms span{border:1px solid var(--line);padding:7px 12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.budget-head{background:var(--dark);color:var(--paper);padding:105px 0 85px}
-.budget-head .kicker{color:var(--gold)}
-.budget-total{font:clamp(76px,13vw,160px)/.9 var(--serif);letter-spacing:-.07em;margin:25px 0}
-.budget-intro{max-width:590px;color:#b8b8ac}
-.budget-summary{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(233,230,220,.25);margin-top:60px}
-.summary-cell{padding:25px 0}
-.summary-cell+ .summary-cell{padding-left:35px;border-left:1px solid rgba(233,230,220,.25)}
-.summary-cell strong{display:block;font:42px var(--serif);font-weight:400}
-.summary-cell span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b8b8ac}
-.budget-body{padding:95px 0 110px}
-.budget-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}
-.pie-wrap{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.pie{width:min(310px,75vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(
- #a5ad7b 0% 14.0845%, #748454 14.0845% 18.3099%, #8d9870 18.3099% 29.5775%,
- #b45d3f 29.5775% 46.4789%, #c7a96a 46.4789% 49.2958%,
- #7c8270 49.2958% 77.4648%, #a87954 77.4648% 81.6901%,
- #d0b98b 81.6901% 94.3662%, #5f6650 94.3662% 100%);
- position:relative;flex:none}
-.pie:after{content:"71k€";position:absolute;inset:27%;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font:36px var(--serif);color:var(--ink)}
-.legend{display:grid;gap:10px;font-size:12px}
-.legend div{display:flex;align-items:center;gap:9px}
-.swatch{width:10px;height:10px;display:inline-block;flex:none}
-.budget-table{width:100%;border-collapse:collapse;margin-top:65px;font-size:13px}
-.budget-table th{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);padding:13px 8px;border-bottom:1px solid var(--ink)}
-.budget-table td{padding:16px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.budget-table td:last-child,.budget-table th:last-child{text-align:right;white-space:nowrap}
-.budget-table .total td{font-weight:bold;border-top:2px solid var(--ink);border-bottom:0;padding-top:22px}
-.budget-table .excluded td{color:var(--muted);font-style:italic}
-.expenses{margin-top:85px}
-.expense-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:7vw}
-.expense{padding:20px 0;border-top:1px solid var(--line)}
-.expense h3{font-size:23px;margin-bottom:8px}
-.expense p{font-size:13px;color:#5c5e55;margin:0;max-width:520px}
-.note{border-left:3px solid var(--rust);padding:17px 20px;background:#dedbd0;margin-top:35px;font-size:13px}
-.footer{background:var(--dark);color:#aaa99b;padding:35px 6vw;font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer strong{font:18px var(--serif);color:var(--paper);letter-spacing:.1em}
+.role span:last-child{font-size:13px;color:var(--muted);text-align:right}
+.band{background:#d9d7ca;padding:85px 0}
+.timeline-inner{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.date{font:clamp(34px,5vw,60px) var(--serif)}
+.platforms{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.platforms span{border:1px solid var(--line);padding:7px 12px;font-size:12px}
+.footer{background:var(--dark);color:#aaa99b;padding:34px 6vw;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer strong{font:18px var(--serif);color:var(--paper);font-weight:400}
+.footer a{color:#d4d0c3;text-decoration:none;border-bottom:1px solid transparent}
+.footer a:hover{border-color:var(--gold)}
+@media(max-width:900px){.navwrap{flex-wrap:wrap}}
 @media(max-width:760px){
- .navwrap{align-items:flex-start;flex-direction:column;padding-top:15px;padding-bottom:0;gap:4px}
- nav{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:22px}
- nav button{padding:13px 0 15px;white-space:nowrap;font-size:9px}
- .hero{min-height:620px}.hero-inner{padding-top:75px;padding-bottom:70px}
- .hero-bottom,.timeline-inner{align-items:flex-start;flex-direction:column}
- .intro,.split,.character-grid,.production-grid,.budget-layout{grid-template-columns:1fr;gap:45px}
- .intro,.lore,.character,.production,.budget-body{padding-top:75px;padding-bottom:75px}
- .section-dark{padding:75px 0}
- .chapter{grid-template-columns:1fr;gap:10px;padding:30px 0}
- .chapter h3{font-size:30px}
- .budget-head{padding:75px 0 60px}
- .budget-summary{grid-template-columns:1fr}
- .summary-cell+ .summary-cell{padding-left:0;border-left:0;border-top:1px solid rgba(233,230,220,.25)}
- .expense-grid{grid-template-columns:1fr}
- .budget-table{font-size:11px}
- .budget-table td,.budget-table th{padding:12px 5px}
- .pie-wrap{justify-content:center}
+ .navwrap{align-items:flex-start;flex-direction:column;padding-top:14px;padding-bottom:6px;gap:6px}
+ nav{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:20px}
+ nav button{padding:10px 0 12px;white-space:nowrap}
+ .hero-inner,.intro,.split{grid-template-columns:1fr;gap:42px}
+ .hero-inner{padding-top:60px;padding-bottom:60px}
+ .intro,.section-dark,.band{padding-top:70px;padding-bottom:70px}
+ .meta-grid{grid-template-columns:1fr}
+ .meta{border-right:0;border-bottom:1px solid var(--line);padding:16px 0}
+ .meta:last-child{padding-left:0;border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}*{transition:none!important}}
-
-/* reprise : moins de décor, typographie calme */
-.hero:after{display:none}
-*{letter-spacing:normal!important;text-transform:none!important}
-nav button{font-size:14px}.brand small{font-size:12px}.meta span,.cta,.role span:last-child,.chapter-index{font-size:13px}
-.hero{min-height:0}.hero-inner{padding-top:80px;padding-bottom:80px}.hero h1{margin:0 0 24px;letter-spacing:-.02em!important}
-.hero-bottom{margin-top:40px}
-button.cta{background:transparent;cursor:pointer}button.cta:hover{background:var(--gold)}
-.editorial-row{grid-template-columns:1fr}.meta strong{font-size:21px}
-.dit{font:italic clamp(28px,3.4vw,44px)/1.3 var(--serif);color:var(--ink);margin:0}
-
-.arbre{margin:0 auto 64px;max-width:760px;text-align:center}
-.nd{border:1px solid #8a8d84;padding:14px 10px;max-width:380px;margin:auto;font-size:15px;line-height:1.45;color:var(--ink)}
-.nd strong{display:block;font:20px var(--serif)}
-.nd.or_{border-color:#b98a3c;background:#eee4cf}.nd.ro{border-color:#a84f48;background:#ecdbd6}.nd.ve{border-color:#4f8a5c;background:#dbe5d8}
-.arbre i{display:block;width:1px;height:28px;background:#8a8d84;margin:auto}
-.br{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.br>div{padding-top:22px;position:relative}
-.br>div:after{content:"";position:absolute;top:0;border-top:1px solid #8a8d84;width:calc(50% + 8px)}
-.br>div:first-child:after{left:50%}.br>div:last-child:after{right:50%}
-.br>div:before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:1px solid #8a8d84}
-@media(max-width:600px){.br{gap:6px}.nd{font-size:12px;padding:10px 4px}.nd strong{font-size:14px}}
-.langue{display:flex;gap:4px}.langue button{background:none;border:1px solid transparent;color:#b9baaf;padding:6px 9px;cursor:pointer;font-size:13px}.langue button[aria-pressed="true"]{color:#fff;border-color:#c7a96a}
-@media(max-width:900px){.navwrap{flex-wrap:wrap}}
 </style>
 </head>
 <body>
+
 <header class="topbar">
  <div class="navwrap">
-  <a class="brand" href="#" aria-label="BELENOS, accueil">BELENOS<small>SUCELLUS STUDIO</small></a>
+  <a class="brand" href="#accueil" aria-label="Sucellus Studio, accueil">
+   <span class="brand-logo">
+    <img src="logo.png" alt="Logo Sucellus Studio" onerror="this.onerror=null;this.src='https://placehold.co/90x30/FFFFFF/7E22CE?text=Sucellus';">
+   </span>
+   <span class="brand-txt">Sucellus Studio<small>Gabriel Moussier</small></span>
+  </a>
   <nav role="tablist" aria-label="Navigation principale">
-   <button role="tab" aria-selected="true" data-page="presentation">Présentation</button>
-   <button role="tab" aria-selected="false" data-page="lore">Univers / Lore</button>
-   <button role="tab" aria-selected="false" data-page="character">Character Design</button>
-   <button role="tab" aria-selected="false" data-page="production">Production</button>
-   <button role="tab" aria-selected="false" data-page="budget">Budget Overview</button>
-  </nav><div class="langue" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="en" lang="en">EN</button></div>
+   <button role="tab" aria-selected="true" data-page="accueil">Accueil</button>
+   <button role="tab" aria-selected="false" data-page="jeu">Le jeu</button>
+   <button role="tab" aria-selected="false" data-page="studio">Le studio</button>
+   <button role="tab" aria-selected="false" data-page="dev">Le développeur</button>
+  </nav>
+  <div class="langue" role="group" aria-label="Langue / Language">
+   <button type="button" data-l="fr" lang="fr" aria-pressed="true">FR</button>
+   <button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
+  </div>
  </div>
 </header>
+
 <main>
-<section class="page active" id="presentation" role="tabpanel">
- <div class="hero">
-  <div class="wrap hero-inner">
-   <h1>BELENOS</h1>
-   <div class="hero-sub">On lui a rendu la mauvaise tête.</div>
-   <div class="hero-bottom">
-    <p class="hero-note">Action, exploration et narration dans un monde souterrain façonné par les expériences humaines, les laissés-pour-compte et une nature que l'on croyait disparue.</p>
-    <div class="actions">
-     <a class="cta" href="./pre-test.0.0.4.html">Accéder à la version de test</a>
-     <button class="cta" type="button" data-go="budget">Consulter le financement</button>
+ <!-- ONGLET 1 : ACCUEIL -->
+ <section class="page active" id="accueil" role="tabpanel">
+  <div class="hero">
+   <div class="wrap hero-inner">
+    <div>
+     <h1>Sucellus Studio</h1>
+     <div class="hero-sub">Un studio indépendant mené par Gabriel Moussier.</div>
+     <p class="hero-note">Je développe actuellement BELENOS, un Metroidvania d’action, d’exploration et d’aventure réalisé sous Godot.</p>
+     <div class="actions">
+      <a class="cta" href="./belenos.html">Accéder au site du jeu</a>
+      <a class="cta" href="./pre-test.0.0.4.html">Accéder au playtest (0.0.4)</a>
+     </div>
+    </div>
+    <div class="logo-frame">
+     <img src="logo.png" alt="Sucellus Studio" onerror="this.onerror=null;this.src='https://placehold.co/360x220/FFFFFF/7E22CE?text=Sucellus+Studio';">
     </div>
    </div>
   </div>
- </div>
- <div class="wrap intro">
-  <div><h2>Une cité sous terre.</h2></div>
-  <div>
-   <p class="lead">BELENOS est un jeu indépendant d'action et d'exploration en 2D, mêlant combats, plateforme et progression narrative.</p>
-   <p class="bodycopy">Dans une civilisation souterraine convaincue d'être le dernier refuge de l'humanité, Belenos découvre peu à peu les traces d'expériences oubliées et l'existence d'écosystèmes que les autorités prétendent disparus. Son exploration le confronte aux conséquences des choix faits pour survivre — et aux choix qu'il lui reste à faire.</p>
-   <div class="meta-grid">
-    <div class="meta"><strong>2D</strong><span>Action & exploration</span></div>
-    <div class="meta"><strong>3 OS</strong><span>Windows, macOS et Linux</span></div>
-    <div class="meta"><strong>11.2027</strong><span>Sortie prévisionnelle</span></div>
+
+  <div class="wrap intro">
+   <div><h2>Un projet en cours.</h2></div>
+   <div>
+    <p class="lead">BELENOS est un jeu indépendant en 2D mêlant combats, plateforme, exploration et narration.</p>
+    <p class="bodycopy">Développé seul sous Godot Engine, le projet avance étape par étape. Une version de test (pre-test 0.0.4) est disponible dès maintenant pour découvrir les premières sensations de jeu.</p>
+    <div class="meta-grid">
+     <div class="meta"><strong>Metroidvania</strong><span>Exploration, aventure, action</span></div>
+     <div class="meta"><strong>Godot</strong><span>Moteur du jeu</span></div>
+     <div class="meta"><strong>11.2027</strong><span>Sortie prévisionnelle</span></div>
+    </div>
    </div>
   </div>
- </div>
- <div class="section-dark">
-  <div class="wrap split">
-   <div><h2>Ce que fait le joueur.</h2></div>
-   <div>
-    <p class="lead">L'aventure se construit à mesure que le joueur traverse des espaces abandonnés, rencontre leurs habitants et reconstitue une histoire dissimulée sous la ville.</p>
+
+  <div class="section-dark">
+   <div class="wrap split">
+    <div><h2>Où aller ensuite.</h2></div>
     <div class="editorial-list">
-     <div class="editorial-row"><div><strong>Un monde à plusieurs strates</strong><p>Cité humaine, quartiers des cobayes, jardins souterrains et complexe résidentiel oublié.</p></div></div>
-     <div class="editorial-row"><div><strong>Une progression incarnée</strong><p>Réparer des infrastructures, ouvrir des passages et découvrir les conséquences du passé.</p></div></div>
-     <div class="editorial-row"><div><strong>Des choix qui comptent</strong><p>Les décisions du joueur influencent les relations, le devenir de certains lieux et les issues de l'histoire.</p></div></div>
+     <div class="editorial-row">
+      <strong>Présentation complète de BELENOS</strong>
+      <p>Univers, lore, character design, production et budget prévisionnel.</p>
+      <div class="actions" style="margin-top:16px">
+       <a class="cta" href="./belenos.html">Accéder au site du jeu</a>
+      </div>
+     </div>
+     <div class="editorial-row">
+      <strong>Version de test jouable</strong>
+      <p>Tester la build actuelle (pre-test 0.0.4) et faire un retour sur le feeling.</p>
+      <div class="actions" style="margin-top:16px">
+       <a class="cta" href="./pre-test.0.0.4.html">Accéder au playtest</a>
+      </div>
+     </div>
+     <div class="editorial-row">
+      <strong>Communauté Discord</strong>
+      <p>Suivre l’avancement, échanger sur le jeu et partager vos retours.</p>
+      <div class="actions" style="margin-top:16px">
+       <a class="cta" href="https://discord.gg/MH4mQf7hBK" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
+      </div>
+     </div>
     </div>
    </div>
   </div>
- </div>
- <div class="wrap" style="padding-top:90px;padding-bottom:100px"><div class="timeline-inner" style="margin-top:18px">
-   <div><div class="date">Novembre 2027</div><div class="bodycopy">Objectif prévisionnel de finalisation et de sortie.</div></div>
-   <div><div class="platforms"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
-  </div>
- </div>
-</section>
+ </section>
 
-<section class="page" id="lore" role="tabpanel">
- <div class="section-dark">
-  <div class="wrap"><h2>Les oubliés<br>sous la cité.</h2>
-   <p class="lead">L'humanité s'est réfugiée sous terre. À la surface, le monde est devenu inhabitable. Mais la version officielle de cette histoire ne raconte qu'une partie de la vérité.</p>
-   <p class="bodycopy">BELENOS dévoile son univers par l'exploration, les conversations, les archives et les installations abandonnées. Chaque zone révèle une autre conséquence des choix qui ont façonné cette société.</p>
-  </div>
- </div>
- <div class="wrap lore">
-  <figure class="arbre" aria-label="Structure narrative et fins possibles"><div class="nd "><strong>Prologue</strong>Une erreur médicale</div><i></i><div class="nd "><strong>Chapitre I</strong>La cité des indésirables</div><i></i><div class="nd "><strong>Chapitre II</strong>L’administration du malheur</div><i></i><div class="nd "><strong>Chapitre III</strong>Les racines du lendemain</div><i></i><div class="br"><div><div class="nd or_"><strong>Fin : Humanité</strong>Le héros national</div></div><div><div class="nd "><strong>Chapitre IV</strong>Le dernier luxe</div><i></i><div class="br"><div><div class="nd ro"><strong>Fin : Solitude</strong>La résidente meurt<br>Belenos reste perdu</div></div><div><div class="nd ve"><strong>Fin : Héritage</strong>Suivre le chat<br>Découvrir les fresques</div></div></div></div></div></figure>
-<article class="chapter"><div class="chapter-index">Prologue</div><div><h3>Un accident regrettable</h3><p>En suivant un chat sur lequel poussent de petites plantes, Belenos chute dans les profondeurs d'une décharge et tombe tête la première dans un vieux téléviseur cathodique. Des médecins humanoïdes le retrouvent et, persuadés que l'appareil est sa véritable tête, le lui greffent. À son réveil, Belenos découvre un reflet qui n'est plus le sien.</p></div></article>
-  <article class="chapter"><div class="chapter-index">Chapitre I</div><div><h3>Les oubliés</h3><p>Au-delà de la cité qu'il connaît, Belenos découvre un réseau souterrain peuplé de créatures singulières. Il apprend que ces habitants sont les survivants de programmes de mutation artificielle : les sujets jugés insatisfaisants ont été abandonnés dans les profondeurs. Il retrouve la trace de son cousin, disparu depuis des années et devenu administrateur de la cité des cobayes.</p><div class="pull">Une ville construite avec les déchets de la cité humaine, où les infrastructures délabrées racontent l'histoire de ceux que l'on a rejetés.</div></div></article>
-  <article class="chapter"><div class="chapter-index">Chapitre II</div><div><h3>Le privilège d'exister</h3><p>Le cousin de Belenos dirige désormais la cité d'une main autoritaire. Marqué par les expériences subies, il nourrit une haine profonde envers l'humanité et du ressentiment envers Belenos, dont la mutation a fonctionné. Le joueur peut contribuer à restaurer la cité et, au terme du conflit, choisir d'épargner son cousin ou de l'éliminer.</p></div></article>
-  <article class="chapter"><div class="chapter-index">Chapitre III</div><div><h3>Ce qui pousse encore</h3><p>Dans les jardins souterrains, Belenos découvre un écosystème de végétaux mutants, d'insectes et de mammifères vivant parfois en symbiose. Mais le lac qui alimente ces jardins se vide : une pompe du laboratoire humain détourne son eau. Après avoir affronté son gardien robotique, le joueur décide de préserver la pompe ou de l'arrêter, avec des conséquences opposées pour les jardins et la cité humaine.</p></div></article>
-  <article class="chapter"><div class="chapter-index">Chapitre IV</div><div><h3>Tout confort</h3><p>Une faille mène Belenos à un complexe résidentiel souterrain autrefois réservé aux plus fortunés. Les installations continuent de fonctionner dans un décor déserté, à l'exception d'une résidente isolée. Le joueur est libre de l'aider, de nouer avec elle une relation, de garder ses distances ou de l'ignorer. Ces interactions ne sont pas obligatoires pour poursuivre l'exploration.</p></div></article>
-  <article class="chapter"><div class="chapter-index">Épilogue</div><div><h3>Les usines à mensonges</h3><p>Le chat végétal conduit finalement Belenos vers une salle cachée, couverte de fresques animées. Elles révèlent l'effondrement progressif de l'environnement, les promesses industrielles jamais tenues, les expériences de mutation et la naissance d'écosystèmes dans les profondeurs. La dernière image laisse Belenos face à une forêt et à un ciel affiché sur son écran cathodique.</p></div></article>
- </div>
- <div class="section-dark"><div class="wrap split"><div><h2>Le choix<br>laisse une trace.</h2></div><div><p class="lead">Les décisions ne sont pas de simples variations de dialogue.</p><p class="bodycopy">Épargner ou éliminer le cousin, préserver ou interrompre la pompe, aider ou non la résidente : les choix du joueur modifient les relations et peuvent conduire à des fins différentes. Le récit conserve ainsi une place à l'interprétation, sans imposer une lecture unique de l'univers.</p></div></div></div>
-</section>
-
-<section class="page" id="character" role="tabpanel">
- <div class="character">
-  <div class="wrap character-grid">
-   <div>
-    <p class="dit">« Ce n’est pas ma tête. »</p>
-   </div>
-   <div>
-    <h2>Belenos.<br>Une tête qu’il<br>n’a pas choisie.</h2>
-    <p class="lead">Sa tête est un téléviseur cathodique. Ce n'est ni un casque, ni un choix esthétique : c'est le résultat d'une erreur médicale qui devient le point de départ de son aventure.</p>
-    <p class="bodycopy">Après une chute dans une décharge, Belenos est retrouvé par des médecins humanoïdes. Convaincus que le téléviseur dans lequel il est tombé constitue sa tête, ils le lui greffent définitivement. À son réveil, il comprend que son apparence a changé sans son consentement.</p>
-    <p class="bodycopy">Cette singularité relie directement le design du personnage au récit : son écran devient une partie de son identité visuelle et accompagne une histoire consacrée à la transformation, à la mémoire et à ce que signifie être considéré comme humain.</p>
-    <p class="kicker" style="margin-top:30px">Présentation éditoriale — aucun visuel provisoire présenté comme officiel.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="production" role="tabpanel">
- <div class="wrap production"><h2>Une direction<br>centralisée.</h2>
-  <div class="production-grid">
-   <div>
-    <p class="lead">BELENOS est développé par un développeur indépendant qui assure directement la conduite du projet et sa cohérence créative.</p>
-    <p class="bodycopy">La programmation, le développement du jeu, la conception générale, l'écriture du lore et la direction créative sont centralisés au sein de Sucellus Studio. Cette organisation maintient une vision unifiée du projet et de ses systèmes.</p>
-    <p class="bodycopy">Les productions artistiques spécialisées sont confiées à des artistes indépendants, notamment recrutés via Fiverr. Ces interventions sont des prestations externes, et non des postes salariés permanents au sein du studio.</p>
-   </div>
-   <div>
-    <div class="role-list">
-     <div class="role"><span>Sprites & animations</span><span>Personnages et mouvements</span></div>
-     <div class="role"><span>Personnages non joueurs</span><span>PNJ</span></div>
-     <div class="role"><span>Ennemis & boss</span><span>Design et animation</span></div>
-     <div class="role"><span>Effets visuels</span><span>Attaques et dashs</span></div>
-     <div class="role"><span>Décors & maps</span><span>Environnements multicouches</span></div>
-     <div class="role"><span>Cinématiques</span><span>Séquences narratives</span></div>
+ <!-- ONGLET 2 : LE JEU -->
+ <section class="page" id="jeu" role="tabpanel">
+  <div class="section-dark">
+   <div class="wrap">
+    <h2>BELENOS</h2>
+    <p class="lead">Action, exploration et narration dans un monde souterrain façonné par les expériences humaines.</p>
+    <div class="actions" style="margin-top:28px">
+     <a class="cta" href="./belenos.html">Accéder au site du jeu</a>
+     <a class="cta" href="./pre-test.0.0.4.html">Accéder au playtest (0.0.4)</a>
     </div>
    </div>
   </div>
- </div>
- <div class="timeline">
-  <div class="wrap timeline-inner">
-   <div><div class="date">Novembre 2027</div><p class="bodycopy">Objectif de finalisation et de sortie — non garanti.</p></div>
-   <div><h3>Godot</h3><div class="platforms"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="budget" role="tabpanel">
- <div class="budget-head">
-  <div class="wrap">
-   <div class="budget-total">71 000 €</div>
-   <p class="lead">Objectif de financement pour la production de BELENOS, hors musique.</p>
-   <p class="budget-intro">Le financement demandé couvre la rémunération liée au développement et les prestations nécessaires à la production du jeu. Les montants sont prévisionnels, dans l'attente des devis des artistes.</p>
-   <div class="budget-summary">
-    <div class="summary-cell"><strong>61 000 €</strong><span>Production externe, 85,9 %</span></div>
-    <div class="summary-cell"><strong>10 000 €</strong><span>Rémunération & imprévus, 14,1 %</span></div>
-   </div>
-  </div>
- </div>
- <div class="wrap budget-body">
-  <div class="budget-layout">
-   <div><h2>Où vont<br>les fonds.</h2><p class="bodycopy">Le diagramme présente les neuf postes budgétaires qui composent les 71 000 €. La production externe représente 61 000 € au total ; cette somme est déjà incluse dans les lignes détaillées ci-dessous.</p></div>
-   <div class="pie-wrap">
-    <div class="pie" role="img" aria-label="Diagramme circulaire des neuf postes budgétaires, total 71 000 euros"></div>
-    <div class="legend">
-     <div><i class="swatch" style="background:#a5ad7b"></i>Rémunération & imprévus — 10 000 €</div>
-     <div><i class="swatch" style="background:#748454"></i>Belenos — 3 000 €</div>
-     <div><i class="swatch" style="background:#8d9870"></i>PNJ — 4 000 €</div>
-     <div><i class="swatch" style="background:#b45d3f"></i>Ennemis — 8 000 €</div>
-     <div><i class="swatch" style="background:#c7a96a"></i>Boss — 12 000 €</div>
-     <div><i class="swatch" style="background:#7c8270"></i>Effets visuels — 2 000 €</div>
-     <div><i class="swatch" style="background:#a87954"></i>Maps & décors — 20 000 €</div>
-     <div><i class="swatch" style="background:#d0b98b"></i>Bruitages — 3 000 €</div>
-     <div><i class="swatch" style="background:#5f6650"></i>Cinématiques — 9 000 €</div>
+  <div class="wrap intro">
+   <div><h2>En bref.</h2></div>
+   <div>
+    <p class="bodycopy">On lui a rendu la mauvaise tête. Après une chute dans une décharge, Belenos se réveille avec un vieux téléviseur cathodique greffé à la place de la tête et découvre une civilisation souterraine peuplée de laissés-pour-compte.</p>
+    <div class="role-list" style="margin-top:30px">
+     <div class="role"><span>Genre</span><span>Metroidvania, exploration, aventure, action</span></div>
+     <div class="role"><span>Moteur</span><span>Godot</span></div>
+     <div class="role"><span>Plateformes</span><span>Windows, macOS, Linux</span></div>
+     <div class="role"><span>Version actuelle</span><span>pre-test 0.0.4</span></div>
     </div>
    </div>
   </div>
-  <table class="budget-table">
-   <thead><tr><th>Poste</th><th>Quantité / périmètre</th><th>Budget</th></tr></thead>
-   <tbody>
-    <tr><td>Rémunération et imprévus</td><td>Développement complet</td><td>10 000 €</td></tr>
-    <tr><td>Belenos</td><td>Sprites et animations</td><td>3 000 €</td></tr>
-    <tr><td>PNJ</td><td>20</td><td>4 000 €</td></tr>
-    <tr><td>Ennemis</td><td>15</td><td>8 000 €</td></tr>
-    <tr><td>Boss</td><td>3</td><td>12 000 €</td></tr>
-    <tr><td>Effets visuels</td><td>18 attaques + 2 dashs</td><td>2 000 €</td></tr>
-    <tr><td>Maps et décors multicouches</td><td>Monde complet</td><td>20 000 €</td></tr>
-    <tr><td>Bruitages</td><td>Jeu complet</td><td>3 000 €</td></tr>
-    <tr><td>Cinématiques</td><td>4 — 5 min 10</td><td>9 000 €</td></tr>
-    <tr class="excluded"><td>Musique</td><td>Financée personnellement</td><td>Hors budget</td></tr>
-    <tr class="total"><td>TOTAL</td><td></td><td>71 000 €</td></tr>
-   </tbody>
-  </table>
-  <div class="expenses"><h2>Un budget<br>affecté à la production.</h2>
-   <div class="expense-grid">
-    <div class="expense"><h3>Rémunération et imprévus <small>— 10 000 €</small></h3><p>Enveloppe destinée à la rémunération du développeur et à la couverture des imprévus liés au développement complet du jeu.</p></div>
-    <div class="expense"><h3>Belenos <small>— 3 000 €</small></h3><p>Production des sprites et des animations du personnage principal.</p></div>
-    <div class="expense"><h3>PNJ <small>— 4 000 €</small></h3><p>Création des 20 personnages non joueurs nécessaires à l'univers et à la progression du jeu.</p></div>
-    <div class="expense"><h3>Ennemis <small>— 8 000 €</small></h3><p>Création et production des 15 ennemis du jeu.</p></div>
-    <div class="expense"><h3>Boss <small>— 12 000 €</small></h3><p>Création et production des 3 boss, avec leur identité visuelle et leurs animations.</p></div>
-    <div class="expense"><h3>Effets visuels <small>— 2 000 €</small></h3><p>Production des effets visuels correspondant à 18 attaques et 2 dashs.</p></div>
-    <div class="expense"><h3>Maps et décors multicouches <small>— 20 000 €</small></h3><p>Production de l'ensemble des maps et des décors multicouches du monde du jeu.</p></div>
-    <div class="expense"><h3>Bruitages <small>— 3 000 €</small></h3><p>Production des bruitages nécessaires au jeu complet.</p></div>
-    <div class="expense"><h3>Cinématiques <small>— 9 000 €</small></h3><p>Production de 4 cinématiques, pour une durée totale indiquée de 5 min 10.</p></div>
-    <div class="expense"><h3>Musique <small>— Hors budget</small></h3><p>La musique sera financée personnellement et ne fait pas partie des 71 000 € demandés.</p></div>
+ </section>
+
+ <!-- ONGLET 3 : LE STUDIO -->
+ <section class="page" id="studio" role="tabpanel">
+  <div class="band">
+   <div class="wrap split" style="align-items:center">
+    <div>
+     <h2>Sucellus Studio</h2>
+     <p class="lead">Un studio indépendant centralisé autour d’une seule vision créative.</p>
+     <p class="bodycopy">La programmation, le développement, la conception générale, l’écriture du lore et la direction créative sont assurés directement au sein de Sucellus Studio.</p>
+     <div class="actions" style="margin-top:26px">
+      <a class="cta light" href="https://discord.gg/MH4mQf7hBK" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
+     </div>
+    </div>
+    <div class="logo-frame">
+     <img src="logo.png" alt="Logo Sucellus Studio" onerror="this.onerror=null;this.src='https://placehold.co/360x220/FFFFFF/7E22CE?text=Sucellus+Studio';">
+    </div>
    </div>
-   <div class="note"><strong>Point de vigilance financier.</strong> Le budget présenté ne comporte pas de ligne distincte pour le marketing ou les relations presse (PR). Si une candidature auprès d'un financeur exige explicitement ces dépenses, leur périmètre devra être étudié séparément, sans modifier le budget actuel de 71 000 €.</div>
-   <p class="bodycopy" style="margin-top:24px;font-size:12px">Les 61 000 € de production externe correspondent au sous-total des postes Belenos, PNJ, ennemis, boss, effets visuels, maps et décors, bruitages et cinématiques. Ils ne constituent pas une dépense additionnelle. Les montants restent prévisionnels, en attente des devis des prestataires.</p>
   </div>
- </div>
-</section>
+ </section>
+
+ <!-- ONGLET 4 : LE DÉVELOPPEUR -->
+ <section class="page" id="dev" role="tabpanel">
+  <div class="wrap intro">
+   <div><h2>Gabriel Moussier</h2></div>
+   <div>
+    <p class="lead">Développeur indépendant et fondateur de Sucellus Studio.</p>
+    <p class="bodycopy">Je développe BELENOS sous Godot. Je m’occupe de la programmation, du game design, de l’écriture de l’univers et de la coordination des éléments artistiques externes.</p>
+    <div class="platforms" style="margin-top:28px">
+     <span>Godot</span>
+     <span>GDScript</span>
+     <span>Game Design</span>
+     <span>Narration</span>
+    </div>
+    <div class="actions" style="margin-top:34px">
+     
+    </div>
+   </div>
+  </div>
+ </section>
 </main>
-<footer class="footer"><strong>BELENOS — SUCELLUS STUDIO</strong><span>Document de présentation, Objectif de sortie : novembre 2027</span></footer>
+
+<footer class="footer">
+ <strong>SUCELLUS STUDIO — Gabriel Moussier</strong>
+ <div style="display:flex;gap:20px;flex-wrap:wrap">
+  <a href="./belenos.html">belenos.html</a>
+  <a href="./pre-test.0.0.4.html">pre-test.0.0.4.html</a>
+  <a href="https://discord.gg/MH4mQf7hBK" target="_blank" rel="noopener noreferrer">Discord</a>
+ </div>
+</footer>
+
 <script>
 (() => {
  const tabs=[...document.querySelectorAll('[data-page]')];
@@ -368,7 +263,6 @@ button.cta{background:transparent;cursor:pointer}button.cta:hover{background:var
   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  }
  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.page)));
- document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
  const initial=location.hash.slice(1);
  if(pages.some(p=>p.id===initial)) show(initial);
  document.addEventListener('keydown',e=>{
@@ -382,21 +276,47 @@ button.cta{background:transparent;cursor:pointer}button.cta:hover{background:var
 })();
 </script>
 <script>
-(()=>{const EN={"BELENOS": "BELENOS", "SUCELLUS STUDIO": "SUCELLUS STUDIO", "Présentation": "Overview", "Univers / Lore": "World / Lore", "Character Design": "Character Design", "Production": "Production", "Budget Overview": "Budget Overview", "On lui a rendu la mauvaise tête.": "They gave him back the wrong head.", "Action, exploration et narration dans un monde souterrain façonné par les expériences humaines, les laissés-pour-compte et une nature que l'on croyait disparue.": "Action, exploration and storytelling in an underground world shaped by human experiments, the people left behind and a nature believed to be gone.", "Accéder à la version de test": "Open the test version", "Consulter le financement": "View the funding request", "Une cité sous terre.": "A city underground.", "BELENOS est un jeu indépendant d'action et d'exploration en 2D, mêlant combats, plateforme et progression narrative.": "BELENOS is an independent 2D action and exploration game combining combat, platforming and narrative progression.", "Dans une civilisation souterraine convaincue d'être le dernier refuge de l'humanité, Belenos découvre peu à peu les traces d'expériences oubliées et l'existence d'écosystèmes que les autorités prétendent disparus. Son exploration le confronte aux conséquences des choix faits pour survivre — et aux choix qu'il lui reste à faire.": "In an underground civilisation convinced it is humanity's last refuge, Belenos gradually uncovers traces of forgotten experiments and of ecosystems the authorities claim have vanished. His exploration confronts him with the consequences of choices made to survive, and with the choices he still has to make.", "2D": "2D", "Action & exploration": "Action & exploration", "3 OS": "3 OS", "Windows, macOS et Linux": "Windows, macOS and Linux", "Sortie prévisionnelle": "Planned release", "Ce que fait le joueur.": "What the player does.", "L'aventure se construit à mesure que le joueur traverse des espaces abandonnés, rencontre leurs habitants et reconstitue une histoire dissimulée sous la ville.": "The adventure unfolds as the player crosses abandoned places, meets their inhabitants and pieces together a story hidden beneath the city.", "Un monde à plusieurs strates": "A world in several layers", "Cité humaine, quartiers des cobayes, jardins souterrains et complexe résidentiel oublié.": "The human city, the test subjects' quarters, underground gardens and a forgotten residential complex.", "Une progression incarnée": "Progression through the character", "Réparer des infrastructures, ouvrir des passages et découvrir les conséquences du passé.": "Repairing infrastructure, opening passages and discovering the consequences of the past.", "Des choix qui comptent": "Choices that matter", "Les décisions du joueur influencent les relations, le devenir de certains lieux et les issues de l'histoire.": "The player's decisions affect relationships, the fate of certain places and how the story ends.", "Novembre 2027": "November 2027", "Objectif prévisionnel de finalisation et de sortie.": "Provisional target for completion and release.", "Windows": "Windows", "macOS": "macOS", "Linux": "Linux", "Les oubliés": "The forgotten", "sous la cité.": "beneath the city.", "L'humanité s'est réfugiée sous terre. À la surface, le monde est devenu inhabitable. Mais la version officielle de cette histoire ne raconte qu'une partie de la vérité.": "Humanity has taken refuge underground. The surface has become uninhabitable. But the official version of this story tells only part of the truth.", "BELENOS dévoile son univers par l'exploration, les conversations, les archives et les installations abandonnées. Chaque zone révèle une autre conséquence des choix qui ont façonné cette société.": "BELENOS reveals its world through exploration, conversations, archives and abandoned facilities. Each area uncovers another consequence of the choices that shaped this society.", "Prologue": "Prologue", "Une erreur médicale": "A medical error", "Chapitre I": "Chapter I", "La cité des indésirables": "The city of the unwanted", "Chapitre II": "Chapter II", "L’administration du malheur": "The administration of misfortune", "Chapitre III": "Chapter III", "Les racines du lendemain": "The roots of tomorrow", "Fin : Humanité": "Ending: Humanity", "Le héros national": "The national hero", "Chapitre IV": "Chapter IV", "Le dernier luxe": "The last luxury", "Fin : Solitude": "Ending: Solitude", "La résidente meurt": "The resident dies", "Belenos reste perdu": "Belenos remains lost", "Fin : Héritage": "Ending: Legacy", "Suivre le chat": "Follow the cat", "Découvrir les fresques": "Discover the frescoes", "Un accident regrettable": "A regrettable accident", "En suivant un chat sur lequel poussent de petites plantes, Belenos chute dans les profondeurs d'une décharge et tombe tête la première dans un vieux téléviseur cathodique. Des médecins humanoïdes le retrouvent et, persuadés que l'appareil est sa véritable tête, le lui greffent. À son réveil, Belenos découvre un reflet qui n'est plus le sien.": "While following a cat with small plants growing on it, Belenos falls deep into a rubbish dump and lands head first in an old cathode-ray television. Humanoid doctors find him and, convinced the set is his real head, graft it onto him. When he wakes, the reflection Belenos sees is no longer his own.", "Au-delà de la cité qu'il connaît, Belenos découvre un réseau souterrain peuplé de créatures singulières. Il apprend que ces habitants sont les survivants de programmes de mutation artificielle : les sujets jugés insatisfaisants ont été abandonnés dans les profondeurs. Il retrouve la trace de son cousin, disparu depuis des années et devenu administrateur de la cité des cobayes.": "Beyond the city he knows, Belenos discovers an underground network inhabited by strange creatures. He learns that they survived artificial mutation programmes: subjects judged unsatisfactory were abandoned in the depths. He picks up the trail of his cousin, missing for years and now the administrator of the test subjects' city.", "Une ville construite avec les déchets de la cité humaine, où les infrastructures délabrées racontent l'histoire de ceux que l'on a rejetés.": "A city built from the human city's waste, where crumbling infrastructure tells the story of those who were cast out.", "Le privilège d'exister": "The privilege of existing", "Le cousin de Belenos dirige désormais la cité d'une main autoritaire. Marqué par les expériences subies, il nourrit une haine profonde envers l'humanité et du ressentiment envers Belenos, dont la mutation a fonctionné. Le joueur peut contribuer à restaurer la cité et, au terme du conflit, choisir d'épargner son cousin ou de l'éliminer.": "Belenos's cousin now rules the city with an authoritarian hand. Scarred by the experiments, he harbours a deep hatred of humanity and resents Belenos, whose mutation worked. The player can help restore the city and, when the conflict ends, choose to spare the cousin or kill him.", "Ce qui pousse encore": "What still grows", "Dans les jardins souterrains, Belenos découvre un écosystème de végétaux mutants, d'insectes et de mammifères vivant parfois en symbiose. Mais le lac qui alimente ces jardins se vide : une pompe du laboratoire humain détourne son eau. Après avoir affronté son gardien robotique, le joueur décide de préserver la pompe ou de l'arrêter, avec des conséquences opposées pour les jardins et la cité humaine.": "In the underground gardens, Belenos discovers an ecosystem of mutant plants, insects and mammals, sometimes living in symbiosis. But the lake feeding the gardens is draining: a pump belonging to the human laboratory is diverting its water. After facing its robotic guardian, the player decides whether to keep the pump running or shut it down, with opposite consequences for the gardens and the human city.", "Tout confort": "All mod cons", "Une faille mène Belenos à un complexe résidentiel souterrain autrefois réservé aux plus fortunés. Les installations continuent de fonctionner dans un décor déserté, à l'exception d'une résidente isolée. Le joueur est libre de l'aider, de nouer avec elle une relation, de garder ses distances ou de l'ignorer. Ces interactions ne sont pas obligatoires pour poursuivre l'exploration.": "A fissure leads Belenos to an underground residential complex once reserved for the very wealthy. Its facilities still run in deserted surroundings, apart from a single isolated resident. The player is free to help her, build a relationship with her, keep their distance or ignore her. None of this is required to continue exploring.", "Épilogue": "Epilogue", "Les usines à mensonges": "The lie factories", "Le chat végétal conduit finalement Belenos vers une salle cachée, couverte de fresques animées. Elles révèlent l'effondrement progressif de l'environnement, les promesses industrielles jamais tenues, les expériences de mutation et la naissance d'écosystèmes dans les profondeurs. La dernière image laisse Belenos face à une forêt et à un ciel affiché sur son écran cathodique.": "The plant-covered cat finally leads Belenos to a hidden room filled with living frescoes. They reveal the gradual collapse of the environment, industrial promises never kept, the mutation experiments and the birth of ecosystems in the depths. The final image leaves Belenos facing a forest, with a sky shown on his cathode-ray screen.", "Le choix": "Choices", "laisse une trace.": "leave a mark.", "Les décisions ne sont pas de simples variations de dialogue.": "Decisions are more than dialogue variations.", "Épargner ou éliminer le cousin, préserver ou interrompre la pompe, aider ou non la résidente : les choix du joueur modifient les relations et peuvent conduire à des fins différentes. Le récit conserve ainsi une place à l'interprétation, sans imposer une lecture unique de l'univers.": "Spare or kill the cousin, keep or stop the pump, help the resident or not: the player's choices change relationships and can lead to different endings. The story leaves room for interpretation without imposing a single reading of its world.", "« Ce n’est pas ma tête. »": "“That isn’t my head.”", "Belenos.": "Belenos.", "Une tête qu’il": "A head he", "n’a pas choisie.": "never chose.", "Sa tête est un téléviseur cathodique. Ce n'est ni un casque, ni un choix esthétique : c'est le résultat d'une erreur médicale qui devient le point de départ de son aventure.": "His head is a cathode-ray television. It is neither a helmet nor a style choice: it is the result of a medical error that sets his adventure in motion.", "Après une chute dans une décharge, Belenos est retrouvé par des médecins humanoïdes. Convaincus que le téléviseur dans lequel il est tombé constitue sa tête, ils le lui greffent définitivement. À son réveil, il comprend que son apparence a changé sans son consentement.": "After a fall in a rubbish dump, Belenos is found by humanoid doctors. Convinced that the television he fell into is his head, they graft it on permanently. When he wakes, he understands that his appearance has been changed without his consent.", "Cette singularité relie directement le design du personnage au récit : son écran devient une partie de son identité visuelle et accompagne une histoire consacrée à la transformation, à la mémoire et à ce que signifie être considéré comme humain.": "This ties the character's design directly to the story: his screen becomes part of his visual identity and accompanies a tale about transformation, memory and what it means to be considered human.", "Présentation éditoriale — aucun visuel provisoire présenté comme officiel.": "Editorial presentation — no placeholder artwork is shown as official.", "Une direction": "One person", "centralisée.": "at the centre.", "BELENOS est développé par un développeur indépendant qui assure directement la conduite du projet et sa cohérence créative.": "BELENOS is developed by an independent developer who directly leads the project and keeps it creatively consistent.", "La programmation, le développement du jeu, la conception générale, l'écriture du lore et la direction créative sont centralisés au sein de Sucellus Studio. Cette organisation maintient une vision unifiée du projet et de ses systèmes.": "Programming, game development, overall design, lore writing and creative direction are all handled within Sucellus Studio. This keeps a single vision across the project and its systems.", "Les productions artistiques spécialisées sont confiées à des artistes indépendants, notamment recrutés via Fiverr. Ces interventions sont des prestations externes, et non des postes salariés permanents au sein du studio.": "Specialised art production is entrusted to freelance artists, notably hired through Fiverr. These are external services, not permanent salaried positions within the studio.", "Sprites & animations": "Sprites & animations", "Personnages et mouvements": "Characters and movement", "Personnages non joueurs": "Non-player characters", "PNJ": "NPCs", "Ennemis & boss": "Enemies & bosses", "Design et animation": "Design and animation", "Effets visuels": "Visual effects", "Attaques et dashs": "Attacks and dashes", "Décors & maps": "Backgrounds & maps", "Environnements multicouches": "Multi-layered environments", "Cinématiques": "Cinematics", "Séquences narratives": "Narrative sequences", "Objectif de finalisation et de sortie — non garanti.": "Target for completion and release — not guaranteed.", "Godot": "Godot", "Objectif de financement pour la production de BELENOS, hors musique.": "Funding target for the production of BELENOS, excluding music.", "Le financement demandé couvre la rémunération liée au développement et les prestations nécessaires à la production du jeu. Les montants sont prévisionnels, dans l'attente des devis des artistes.": "The requested funding covers development pay and the services needed to produce the game. Amounts are estimates, pending quotes from the artists.", "Production externe, 85,9 %": "External production, 85.9%", "Rémunération & imprévus, 14,1 %": "Developer pay & contingency, 14.1%", "Où vont": "Where the", "les fonds.": "money goes.", "Le diagramme présente les neuf postes budgétaires qui composent les 71 000 €. La production externe représente 61 000 € au total ; cette somme est déjà incluse dans les lignes détaillées ci-dessous.": "The chart shows the nine budget lines that make up the €71,000. External production totals €61,000; this sum is already included in the detailed lines below.", "Rémunération & imprévus — 10 000 €": "Developer pay & contingency — €10,000", "Belenos — 3 000 €": "Belenos — €3,000", "PNJ — 4 000 €": "NPCs — €4,000", "Ennemis — 8 000 €": "Enemies — €8,000", "Boss — 12 000 €": "Bosses — €12,000", "Effets visuels — 2 000 €": "Visual effects — €2,000", "Maps & décors — 20 000 €": "Maps & backgrounds — €20,000", "Bruitages — 3 000 €": "Sound effects — €3,000", "Cinématiques — 9 000 €": "Cinematics — €9,000", "Poste": "Item", "Quantité / périmètre": "Quantity / scope", "Budget": "Budget", "Rémunération et imprévus": "Developer pay and contingency", "Développement complet": "Full development", "Belenos": "Belenos", "Sprites et animations": "Sprites and animations", "Ennemis": "Enemies", "Boss": "Bosses", "18 attaques + 2 dashs": "18 attacks + 2 dashes", "Maps et décors multicouches": "Multi-layered maps and backgrounds", "Monde complet": "Entire world", "Bruitages": "Sound effects", "Jeu complet": "Entire game", "4 — 5 min 10": "4 — 5 min 10 s", "Musique": "Music", "Financée personnellement": "Self-funded", "Hors budget": "Not included", "TOTAL": "TOTAL", "Un budget": "A budget", "affecté à la production.": "dedicated to production.", "Enveloppe destinée à la rémunération du développeur et à la couverture des imprévus liés au développement complet du jeu.": "Covers the developer's pay and unforeseen costs across the whole development of the game.", "Production des sprites et des animations du personnage principal.": "Sprites and animations for the main character.", "Création des 20 personnages non joueurs nécessaires à l'univers et à la progression du jeu.": "Creation of the 20 non-player characters needed for the world and the game's progression.", "Création et production des 15 ennemis du jeu.": "Creation and production of the game's 15 enemies.", "Création et production des 3 boss, avec leur identité visuelle et leurs animations.": "Creation and production of the 3 bosses, including their visual identity and animations.", "Production des effets visuels correspondant à 18 attaques et 2 dashs.": "Visual effects for 18 attacks and 2 dashes.", "Production de l'ensemble des maps et des décors multicouches du monde du jeu.": "All the maps and multi-layered backgrounds of the game world.", "Production des bruitages nécessaires au jeu complet.": "Sound effects for the complete game.", "Production de 4 cinématiques, pour une durée totale indiquée de 5 min 10.": "4 cinematics, with a stated total running time of 5 min 10 s.", "— Hors budget": "— Not included", "La musique sera financée personnellement et ne fait pas partie des 71 000 € demandés.": "Music will be paid for personally and is not part of the €71,000 requested.", "Point de vigilance financier.": "A financial point to note.", "Le budget présenté ne comporte pas de ligne distincte pour le marketing ou les relations presse (PR). Si une candidature auprès d'un financeur exige explicitement ces dépenses, leur périmètre devra être étudié séparément, sans modifier le budget actuel de 71 000 €.": "The budget has no separate line for marketing or press relations (PR). If an application to a funder explicitly requires these costs, their scope will need to be assessed separately, without changing the current €71,000 budget.", "Les 61 000 € de production externe correspondent au sous-total des postes Belenos, PNJ, ennemis, boss, effets visuels, maps et décors, bruitages et cinématiques. Ils ne constituent pas une dépense additionnelle. Les montants restent prévisionnels, en attente des devis des prestataires.": "The €61,000 of external production is the subtotal of the Belenos, NPC, enemy, boss, visual effects, maps and backgrounds, sound effects and cinematics lines. It is not an additional expense. Amounts remain estimates, pending quotes from providers.", "BELENOS — SUCELLUS STUDIO": "BELENOS — SUCELLUS STUDIO", "Document de présentation, Objectif de sortie : novembre 2027": "Presentation document, target release: November 2027"};
+(()=>{const EN={
+ "Accueil":"Home","Le jeu":"The game","Le studio":"The studio","Le développeur":"The developer",
+ "Un studio indépendant mené par Gabriel Moussier.":"An independent studio led by Gabriel Moussier.",
+ "Je développe actuellement BELENOS, un Metroidvania d’action, d’exploration et d’aventure réalisé sous Godot.":"I am currently developing BELENOS, an action, exploration and adventure Metroidvania built in Godot.",
+ "Accéder au site du jeu":"Open the game page",
+ "Accéder au playtest (0.0.4)":"Open the playtest (0.0.4)",
+ "Accéder au playtest":"Open the playtest",
+ "Rejoindre le Discord":"Join Discord",
+ "Discuter sur Discord":"Chat on Discord",
+ "Un projet en cours.":"A project in progress.",
+ "BELENOS est un jeu indépendant en 2D mêlant combats, plateforme, exploration et narration.":"BELENOS is an independent 2D game combining combat, platforming, exploration and storytelling.",
+ "Développé seul sous Godot Engine, le projet avance étape par étape. Une version de test (pre-test 0.0.4) est disponible dès maintenant pour découvrir les premières sensations de jeu.":"Developed solo in Godot Engine, the project progresses step by step. A test version (pre-test 0.0.4) is available right now.",
+ "Exploration, aventure, action":"Exploration, adventure, action",
+ "Moteur du jeu":"Game engine",
+ "Sortie prévisionnelle":"Planned release",
+ "Où aller ensuite.":"Where to go next.",
+ "Présentation complète de BELENOS":"Full presentation of BELENOS",
+ "Univers, lore, character design, production et budget prévisionnel.":"World, lore, character design, production and provisional budget.",
+ "Version de test jouable":"Playable test build",
+ "Tester la build actuelle (pre-test 0.0.4) et faire un retour sur le feeling.":"Try the current build (pre-test 0.0.4) and share feedback.",
+ "Communauté Discord":"Discord community",
+ "Suivre l’avancement, échanger sur le jeu et partager vos retours.":"Follow progress, talk about the game and share feedback.",
+ "Action, exploration et narration dans un monde souterrain façonné par les expériences humaines.":"Action, exploration and storytelling in an underground world shaped by human experiments.",
+ "En bref.":"In short.",
+ "On lui a rendu la mauvaise tête. Après une chute dans une décharge, Belenos se réveille avec un vieux téléviseur cathodique greffé à la place de la tête et découvre une civilisation souterraine peuplée de laissés-pour-compte.":"They gave him back the wrong head. After falling into a dump, Belenos wakes up with an old CRT television grafted onto his neck and discovers an underground civilisation of outcasts.",
+ "Genre":"Genre","Metroidvania, exploration, aventure, action":"Metroidvania, exploration, adventure, action",
+ "Moteur":"Engine","Plateformes":"Platforms","Version actuelle":"Current version",
+ "Un studio indépendant centralisé autour d’une seule vision créative.":"An independent studio centred around a single creative vision.",
+ "La programmation, le développement, la conception générale, l’écriture du lore et la direction créative sont assurés directement au sein de Sucellus Studio.":"Programming, development, overall design, lore writing and creative direction are handled directly within Sucellus Studio.",
+ "Développeur indépendant et fondateur de Sucellus Studio.":"Independent developer and founder of Sucellus Studio.",
+ "Je développe BELENOS sous Godot. Je m’occupe de la programmation, du game design, de l’écriture de l’univers et de la coordination des éléments artistiques externes.":"I develop BELENOS in Godot. I handle programming, game design, worldbuilding and coordination of external art assets."
+};
 const nodes=[],w=document.createTreeWalker(document.body,4);let n;
 while(n=w.nextNode()) if(!['SCRIPT','STYLE'].includes(n.parentNode.tagName)&&n.nodeValue.trim()) nodes.push([n,n.nodeValue]);
 const titre=document.title,choix=[...document.querySelectorAll('.langue button')];
 function langue(l){
-  nodes.forEach(([n,fr])=>{const t=fr.trim();let v=fr;
-    if(l==='en'){
-      if(EN[t]) v=fr.replace(t,()=>EN[t]);
-      else v=fr.replace(/(\d[\d\s]*)\s€/g,(m,a)=>'€'+a.replace(/\s/g,',')).replace(/(\d),(\d+)\s?%/g,'$1.$2%');
-    }
-    n.nodeValue=v;});
-  document.documentElement.lang=l;
-  document.title=l==='en'?'BELENOS — a game by Sucellus Studio':titre;
-  choix.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-  try{localStorage.setItem('langue',l)}catch(e){}
+ nodes.forEach(([n,fr])=>{const t=fr.trim();n.nodeValue=(l==='en'&&EN[t])?fr.replace(t,()=>EN[t]):fr;});
+ document.documentElement.lang=l;
+ document.title=l==='en'?'Sucellus Studio — Gabriel Moussier':titre;
+ choix.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('langue',l)}catch(e){}
 }
 choix.forEach(b=>b.onclick=()=>langue(b.dataset.l));
 let l='fr';try{l=localStorage.getItem('langue')||'fr'}catch(e){}
